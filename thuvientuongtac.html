@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thư viện ảnh tương tác</title>
+    
+    <link rel="stylesheet" href="ex.css">
+    
+</head>
+<body>
+
+    <div id="image">
+        Hover over an image below to display here.
+    </div>
+
+    <div class="preview-gallery">
+        <img id="img1" 
+             src="https://thumbs.dreamstime.com/z/serene-river-landscape-sunrise-peaceful-nature-scene-tranquil-flows-lush-green-birds-fly-overhead-creating-perfect-358488034.jpg?ct=jpeg" 
+             alt="A peaceful landscape scene." 
+             tabindex="0"
+             onmouseover="upDate(this)" 
+             onmouseout="unDo()">
+
+        <img id="img2" 
+             src="https://thumbs.dreamstime.com/z/bustling-metropolitan-skyline-rooftop-night-369632526.jpg?ct=jpeg" 
+             alt="A bustling metropolitan skyline at night." 
+             tabindex="0"
+             onmouseover="upDate(this)" 
+             onmouseout="unDo()">
+
+        <img id="img3" 
+             src="https://images.stockcake.com/public/0/7/2/072e9802-6ce1-4937-9a13-a7274a505a7e_large/vibrant-urban-painting-stockcake.jpg" 
+             alt="An abstract painting with vibrant colors." 
+             tabindex="0"
+             onmouseover="upDate(this)" 
+             onmouseout="unDo()">
+    </div>
+
+    <script>
+        const originalText = "Hover over an image below to display here.";
+
+        function upDate(previewPic) {
+            let imageDiv = document.getElementById('image');
+            imageDiv.innerHTML = previewPic.alt;
+            imageDiv.style.backgroundImage = `url('${previewPic.src}')`;
+            imageDiv.style.color = "#000"; 
+            imageDiv.style.textShadow = "1px 1px 2px white";
+        }
+
+        function unDo() {
+            let imageDiv = document.getElementById('image');
+            imageDiv.style.backgroundImage = "url('')";
+            imageDiv.innerHTML = originalText;
+            imageDiv.style.color = "#fff";
+            imageDiv.style.textShadow = "none";
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+
+#image {
+    width: 400px;
+    height: 300px;
+    margin: 20px auto;
+    border: 2px solid #333;
+    text-align: center;
+    line-height: 300px; 
+    font-size: 1.2em;
+    color: #fff;
+    background-color: #ccc;
+    background-size: cover; 
+    background-position: center;
+    transition: background-image 0.5s ease; 
+}
+.preview-gallery {
+    text-align: center;
+}
+.preview-gallery img {
+    width: 120px;
+    height: 80px;
+    margin: 0 10px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    content: url('https://via.placeholder.com/120x80?text=Preview'); 
+}
+.preview-gallery img:hover {
+    border: 3px solid #007bff;
+}
